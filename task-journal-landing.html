@@ -1,0 +1,515 @@
+<h1>New</h1>
+ 
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>יומן משימות משוכלל</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #172b4d;
+            background: #f8faff;
+            line-height: 1.7
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #e4eaf5
+        }
+
+        nav {
+            max-width: 1180px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            gap: 20px
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            background: #245bdb;
+            color: white;
+            border-radius: 12px;
+            width: 40px;
+            height: 40px
+        }
+
+        .links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px
+        }
+
+        .btn {
+            display: inline-block;
+            background: #245bdb;
+            color: white;
+            border-radius: 10px;
+            padding: 13px 24px;
+            font-weight: bold;
+            transition: .2s;
+            border: 0;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #1745b8;
+            transform: translateY(-2px)
+        }
+
+        .secondary {
+            background: white;
+            color: #245bdb;
+            border: 1px solid #c5d4f7
+        }
+
+        .secondary:hover {
+            background: #eaf0ff
+        }
+
+        .hero {
+            max-width: 1180px;
+            margin: auto;
+            padding: 85px 24px 70px;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .eyebrow {
+            color: #245bdb;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: .4px
+        }
+
+        h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.16;
+            letter-spacing: -2px;
+            margin: 14px 0 24px
+        }
+
+        h1 span {
+            color: #245bdb
+        }
+
+        p {
+            color: #546580
+        }
+
+        .lead {
+            font-size: 19px;
+            max-width: 490px
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 28px 0
+        }
+
+        .small {
+            font-size: 13px
+        }
+
+        .dashboard {
+            background: white;
+            border: 1px solid #dbe4f4;
+            border-radius: 20px;
+            box-shadow: 0 25px 65px #204ca51c;
+            overflow: hidden;
+            animation: enter .7s ease-out
+        }
+
+        .dashhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e7ecf6;
+            font-size: 14px;
+            font-weight: bold
+        }
+
+        .demo {
+            background: #edf2ff;
+            color: #245bdb;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px
+        }
+
+        .dashbody {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            min-height: 360px
+        }
+
+        .side {
+            padding: 17px 9px;
+            background: #f5f7fc;
+            font-size: 12px;
+            color: #63738d
+        }
+
+        .side div {
+            padding: 10px 8px
+        }
+
+        .active {
+            background: #e2eaff;
+            color: #245bdb;
+            border-radius: 8px;
+            font-weight: bold
+        }
+
+        .main {
+            padding: 20px
+        }
+
+        .main h3 {
+            margin: 0
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 16px 0
+        }
+
+        .stat {
+            padding: 10px;
+            background: #f4f7fc;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #63738d
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 24px;
+            color: #245bdb;
+            line-height: 1.4
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 12px
+        }
+
+        .task input {
+            accent-color: #245bdb;
+            width: 17px;
+            height: 17px;
+            cursor: pointer
+        }
+
+        .task label {
+            flex: 1;
+            cursor: pointer
+        }
+
+        .task input:checked+label {
+            text-decoration: line-through;
+            color: #8793a6
+        }
+
+        .tag {
+            font-size: 10px;
+            background: #eaf0ff;
+            color: #245bdb;
+            padding: 3px 8px;
+            border-radius: 20px;
+            white-space: nowrap
+        }
+
+        .section {
+            max-width: 1180px;
+            margin: auto;
+            padding: 60px 24px
+        }
+
+        .center {
+            text-align: center
+        }
+
+        h2 {
+            font-size: clamp(27px, 4vw, 40px);
+            line-height: 1.3;
+            margin: 8px 0
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 34px
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #e1e8f4;
+            border-radius: 16px;
+            padding: 25px;
+            transition: .2s
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px #204ca510
+        }
+
+        .symbol {
+            display: grid;
+            place-items: center;
+            background: #eaf0ff;
+            color: #245bdb;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            font-size: 24px
+        }
+
+        .feature h3 {
+            margin: 14px 0 4px
+        }
+
+        .feature p {
+            margin: 0;
+            font-size: 15px
+        }
+
+        .cta {
+            background: #1946b9;
+            color: white;
+            text-align: center;
+            border-radius: 24px;
+            padding: 48px 20px
+        }
+
+        .cta p {
+            color: #dce6ff
+        }
+
+        .cta .btn {
+            background: white;
+            color: #1946b9
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            color: #687995;
+            font-size: 13px
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media(max-width:850px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding-top: 45px
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .links {
+                display: none
+            }
+        }
+
+        @media(max-width:480px) {
+            .features {
+                grid-template-columns: 1fr
+            }
+
+            .dashbody {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: none
+            }
+
+            .main {
+                padding: 14px
+            }
+
+            .brand {
+                font-size: 16px
+            }
+
+            nav .btn {
+                font-size: 12px;
+                padding: 10px
+            }
+
+            .hero {
+                padding: 35px 18px
+            }
+
+            .section {
+                padding: 38px 18px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+
+        :focus-visible {
+            outline: 3px solid #648cff;
+            outline-offset: 3px
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav><a class="brand" href="#top"><span class="logo">✓</span> יומן משימות</a>
+            <div class="links"><a href="#features">יכולות המערכת</a><a href="#demo">הדגמה</a></div><a class="btn"
+                href="#demo">הכירו את היומן</a>
+        </nav>
+    </header>
+    <main id="top">
+        <section class="hero">
+            <div>
+                <div class="eyebrow">ניהול אישי. סדר אמיתי.</div>
+                <h1>כל המשימות שלך.<br><span>במקום אחד.</span></h1>
+                <p class="lead">יומן משימות משוכלל שעוזר לך לתכנן, לעקוב ולהתקדם. פחות עומס בראש, יותר בהירות ושליטה
+                    ביום שלך.</p>
+                <div class="actions"><a class="btn" href="#demo">נסו את ההדגמה</a><a class="btn secondary"
+                        href="#features">גלו את האפשרויות</a></div>
+                <p class="small">לשימוש אישי • בעברית ובאנגלית במוצר המתוכנן • ללא תשלום במוצר המתוכנן</p>
+            </div>
+            <div class="dashboard" id="demo">
+                <div class="dashhead"><span>✓ יומן המשימות שלי</span><span class="demo">הדגמה אינטראקטיבית</span></div>
+                <div class="dashbody">
+                    <aside class="side">
+                        <div class="active">▤ משימות</div>
+                        <div>▦ לוח שנה</div>
+                        <div>◷ ציר זמן</div>
+                        <div>▥ סיכום</div>
+                        <div>⚙ הגדרות</div>
+                    </aside>
+                    <div class="main">
+                        <h3>המשימות שלי</h3>
+                        <p class="small" style="margin:0">תכנון יום העבודה</p>
+                        <div class="stats">
+                            <div class="stat"><strong>4</strong>משימות</div>
+                            <div class="stat"><strong id="open">3</strong>פתוחות</div>
+                            <div class="stat"><strong id="done">1</strong>הושלמו</div>
+                        </div>
+                        <div id="tasks">
+                            <div class="task"><input id="t1" type="checkbox"><label for="t1">הכנת תוכנית
+                                    שבועית</label><span class="tag">פתוחה</span></div>
+                            <div class="task"><input id="t2" type="checkbox"><label for="t2">עדכון מסמכי
+                                    הפרויקט</label><span class="tag">פתוחה</span></div>
+                            <div class="task"><input id="t3" type="checkbox" checked><label for="t3">שליחת
+                                    דוא״ל</label><span class="tag">הושלמה</span></div>
+                            <div class="task"><input id="t4" type="checkbox"><label for="t4">תכנון פגישה</label><span
+                                    class="tag">פתוחה</span></div>
+                        </div>
+                        <p class="small">סמנו משימה כדי לראות את הסיכום מתעדכן.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="features">
+            <div class="center">
+                <div class="eyebrow">יכולות המוצר המתוכנן</div>
+                <h2>כל הכלים לניהול יום מסודר</h2>
+                <p>מהתכנון הראשוני ועד להשלמת המשימה.</p>
+            </div>
+            <div class="features">
+                <article class="feature"><span class="symbol">✓</span>
+                    <h3>ניהול משימות</h3>
+                    <p>יצירה, עריכה וארגון של המשימות האישיות שלך.</p>
+                </article>
+                <article class="feature"><span class="symbol">▦</span>
+                    <h3>לוח שנה</h3>
+                    <p>תכנון משימות לפי תאריכים ומועדי יעד.</p>
+                </article>
+                <article class="feature"><span class="symbol">◷</span>
+                    <h3>סטטוסים וציר זמן</h3>
+                    <p>מעקב אחר התקדמות המשימות לאורך הדרך.</p>
+                </article>
+                <article class="feature"><span class="symbol">▤</span>
+                    <h3>קבצים ותמונות</h3>
+                    <p>ריכוז החומרים הרלוונטיים לצד כל משימה.</p>
+                </article>
+                <article class="feature"><span class="symbol">✉</span>
+                    <h3>שליחת דוא״ל</h3>
+                    <p>אפשרות לשלוח הודעה לכתובת המשויכת למשימה.</p>
+                </article>
+                <article class="feature"><span class="symbol">＋</span>
+                    <h3>שדות מותאמים אישית</h3>
+                    <p>התאמת פרטי המשימה לצורת העבודה שלך.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section">
+            <div class="cta">
+                <h2>יותר סדר. פחות עומס.</h2>
+                <p>גלו איך יומן משימות יכול לעזור לכם להתמקד במה שחשוב.</p><a class="btn" href="#demo">להדגמת יומן
+                    המשימות</a>
+            </div>
+        </section>
+    </main>
+    <footer>יומן משימות משוכלל · דף נחיתה והדגמת קונספט</footer>
+    <script>const boxes = [...document.querySelectorAll('#tasks input')]; function update() {let n = boxes.filter(b => b.checked).length; document.getElementById('done').textContent = n; document.getElementById('open').textContent = boxes.length - n; boxes.forEach(b => b.parentElement.querySelector('.tag').textContent = b.checked ? 'הושלמה' : 'פתוחה')} boxes.forEach(b => b.addEventListener('change', update)); update();</script>
+</body>
+
+</html>
